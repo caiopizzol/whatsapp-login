@@ -22,6 +22,7 @@
   "scripts": {
     "build": "tsup",
     "dev": "tsup --watch",
+    "test": "node --test",
     "typecheck": "tsc --noEmit"
   },
   "peerDependencies": {

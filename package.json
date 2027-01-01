@@ -2,6 +2,9 @@
   "name": "whatsapp-login",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": "^22.18.0 || >=23.6.0"
+  },
   "description": "WhatsApp phone verification components for web frameworks",
   "scripts": {
     "build": "pnpm -r build",
