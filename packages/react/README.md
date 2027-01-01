@@ -276,7 +276,7 @@ const provider = new WhatsAppCloudApiProvider({
 
 ### Custom Provider
 
-Implement the `VerificationProvider` interface to call your own server. In this example, `/api/whatsapp/send` and `/api/whatsapp/verify` are routes you write. The first creates, stores and sends the code. The second checks the code and creates the login session.
+Implement the `VerificationProvider` interface to call your own server. In this example, `/api/whatsapp/send` and `/api/whatsapp/verify` are routes you write. The first creates, stores and sends a code with as many digits as `codeLength` (6 by default). The second checks the code and creates the login session. Limit requests to both routes, and make each code expire and work only once.
 
 ```tsx
 import { WhatsAppLogin } from '@whatsapp-login/react'

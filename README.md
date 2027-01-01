@@ -70,7 +70,7 @@ pnpm format
 
 ## Examples
 
-See the [examples](./examples) directory for complete usage examples.
+See the [examples](./examples) directory for a demo. It uses a built-in provider, so only run it on your own machine.
 
 ## License
 
