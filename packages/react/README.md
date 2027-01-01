@@ -2,6 +2,11 @@
 
 WhatsApp phone verification component for React.
 
+> [!WARNING]
+> Do not use the built-in providers to log people in. They run in the browser, so every visitor can read the API token or key you pass to them. The result is also only known to the browser, so your server cannot trust it.
+>
+> Keep the credentials on your server. Send and check the code there, and create the login session there. To keep this UI, write a [custom provider](#custom-provider) that calls your server.
+
 ## Installation
 
 ```bash
