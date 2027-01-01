@@ -78,7 +78,7 @@ export class WhatsAppWebApiProvider implements VerificationProvider {
 
     const data = await response.json()
 
-    if (!response.ok) {
+    if (!response.ok || data.verified !== true) {
       throw new Error(data.error || 'Invalid verification code')
     }
 
