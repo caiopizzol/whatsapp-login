@@ -276,7 +276,7 @@ const provider = new WhatsAppCloudApiProvider({
 
 ### Custom Provider
 
-Implement the `VerificationProvider` interface for custom backends:
+Implement the `VerificationProvider` interface to call your own server. In this example, `/api/whatsapp/send` and `/api/whatsapp/verify` are routes you write. The first creates, stores and sends the code. The second checks the code and creates the login session.
 
 ```tsx
 import { WhatsAppLogin } from '@whatsapp-login/react'
@@ -286,43 +286,48 @@ import type {
   SendCodeResponse,
   VerifyCodeParams,
   VerifyCodeResponse,
-  generateCode,
-  calculateExpiry,
 } from '@whatsapp-login/react'
 
-class MyCustomProvider implements VerificationProvider {
-  name = 'my-custom-provider'
+async function post(path: string, body: object) {
+  const response = await fetch(path, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  })
+  if (!response.ok) throw new Error('Request failed')
+  return response.json()
+}
 
-  async sendCode(params: SendCodeParams): Promise<SendCodeResponse> {
-    const code = generateCode(params.codeLength)
+class MyServerProvider implements VerificationProvider {
+  name = 'my-server'
 
-    // Send code via your API
-    await fetch('/api/send-whatsapp', {
-      method: 'POST',
-      body: JSON.stringify({
-        phone: params.phone,
-        message: `Your code: ${code}`,
-      }),
-    })
-
-    return {
-      code,
-      expiresAt: calculateExpiry(params.expiresIn),
-    }
+  async sendCode({ phone }: SendCodeParams): Promise<SendCodeResponse> {
+    const { expiresAt } = await post('/api/whatsapp/send', { phone })
+    // Leave the code empty so it never reaches the browser
+    return { code: '', expiresAt }
   }
 
-  async verifyCode(params: VerifyCodeParams): Promise<VerifyCodeResponse> {
-    // Client-side verification
-    const verified = params.code === params.expectedCode
-    if (!verified) throw new Error('Invalid code')
-    return { verified }
+  async verifyCode({
+    phone,
+    code,
+  }: VerifyCodeParams): Promise<VerifyCodeResponse> {
+    const { verified } = await post('/api/whatsapp/verify', { phone, code })
+    // Throw when the code is wrong. Returning verified: false is not enough.
+    if (verified !== true) throw new Error('Invalid code')
+    return { verified: true }
   }
 }
 
-;<WhatsAppLogin
-  provider={new MyCustomProvider()}
-  onSuccess={({ phone }) => console.log('Verified:', phone)}
-/>
+const provider = new MyServerProvider()
+
+function App() {
+  return (
+    <WhatsAppLogin
+      provider={provider}
+      onSuccess={({ phone }) => console.log('Verified:', phone)}
+    />
+  )
+}
 ```
 
 ## CSS Variables
