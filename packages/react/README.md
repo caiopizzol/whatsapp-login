@@ -24,6 +24,8 @@ You need a WhatsApp API backend. Supported providers:
 
 ## Quick Start
 
+This example uses a built-in provider, so use it only to try the component on your own machine. For login, start from the [custom provider](#custom-provider) example.
+
 ```jsx
 import { WhatsAppLogin } from '@whatsapp-login/react'
 import '@whatsapp-login/react/styles.css'
@@ -276,7 +278,7 @@ const provider = new WhatsAppCloudApiProvider({
 
 ### Custom Provider
 
-Implement the `VerificationProvider` interface to call your own server. In this example, `/api/whatsapp/send` and `/api/whatsapp/verify` are routes you write. The first creates, stores and sends a code with as many digits as `codeLength` (6 by default). The second checks the code and creates the login session. Limit requests to both routes, and make each code expire and work only once.
+Implement the `VerificationProvider` interface to call your own server. In this example, `/api/whatsapp/send` and `/api/whatsapp/verify` are routes you write. The first creates, stores and sends a code. Your server decides its length and when it expires, so a visitor cannot ask for a weaker one: set `codeLength` to the same number of digits (6 by default), and note that this example ignores `codeExpiry`. The second checks the code and creates the login session. Limit requests to both routes, and make each code expire and work only once.
 
 ```tsx
 import { WhatsAppLogin } from '@whatsapp-login/react'

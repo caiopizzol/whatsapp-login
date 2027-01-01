@@ -28,6 +28,8 @@ WhatsApp phone verification components for web frameworks.
 
 ### React
 
+This example uses a built-in provider, so use it only to try the component on your own machine. For login, start from the [custom provider](./packages/react#custom-provider) example.
+
 ```bash
 npm install @whatsapp-login/react
 ```
