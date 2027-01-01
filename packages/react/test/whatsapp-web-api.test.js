@@ -30,7 +30,7 @@ test('rejects an error body sent with a success status', async (t) => {
   )
 })
 
-for (const body of [{}, { verified: false }, { verified: 'true' }]) {
+for (const body of [null, {}, { verified: false }, { verified: 'true' }]) {
   test(`rejects a success response with body ${JSON.stringify(body)}`, async (t) => {
     await assert.rejects(verifyAgainst(t, { body }), {
       message: 'Invalid verification code',
